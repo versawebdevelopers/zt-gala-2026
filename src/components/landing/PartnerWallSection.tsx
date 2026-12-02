@@ -64,14 +64,14 @@ const GOLD = '#C6A261'
 // Eight desktop columns center the featured logo at the same width as each logo below.
 const VISIONARY_GRID = 'grid grid-cols-1 md:grid-cols-8 gap-x-2 lg:gap-x-6'
 
-type SponsorEntry = { type: 'logo'; name: string; src: string; href?: string; fullRow?: boolean; spacingClassName?: string } | { type: 'text'; name: string }
+type SponsorEntry = { type: 'logo'; name: string; src: string; href?: string; fullRow?: boolean; spacingClassName?: string; rowBreak?: boolean; scale?: number } | { type: 'text'; name: string }
 
 const SPONSOR_TIERS: { tier: string; logoHeight: number; entries: SponsorEntry[] }[] = [
   {
     tier: 'Visionary',
     logoHeight: 250,
     entries: [
-      { type: 'logo', name: 'Badar Family Office', src: logoBadarFam, href: 'http://badarfamilyoffice.com/', fullRow: true },
+      { type: 'logo', name: 'Badar Family Office', src: logoBadarFam, href: 'http://badarfamilyoffice.com/', fullRow: true, scale: 1.44 },
       { type: 'logo', name: 'ZT Corporate', src: logoZTCorporate, href: 'https://ztcorporate.com/' },
       { type: 'logo', name: 'ZT Automotive', src: logoZTAutomotive, href: 'https://www.ztautogroup.com/', spacingClassName: 'md:-translate-x-1 lg:-translate-x-4' },
       { type: 'logo', name: 'ZT Automotive Collection', src: logoZTACollection, spacingClassName: 'mt-4 md:mt-0 md:translate-x-1 lg:translate-x-4' },
@@ -119,9 +119,9 @@ const SPONSOR_TIERS: { tier: string; logoHeight: number; entries: SponsorEntry[]
       { type: 'logo', name: 'Higginbotham', src: logoHigginbotham15k, href: 'https://www.higginbotham.com/' },
       { type: 'logo', name: 'One Step Diagnostic', src: logoOneStep15k, href: 'https://www.onestepdiagnostic.com/' },
       { type: 'logo', name: 'Woodforest Bank', src: logoWoodforest15k, href: 'https://www.woodforest.com/' },
+      { type: 'logo', name: 'Simplex', src: logoSimplexMed15k, href: 'https://simplexmed.com/', rowBreak: true },
       { type: 'logo', name: 'Sunflower Bank', src: logoSunflowerBank15k, href: 'https://www.sunflowerbank.com/' },
-      { type: 'logo', name: 'NIS', src: logoNIS15k, href: 'https://natimaging.com/' },
-      { type: 'logo', name: 'Simplex', src: logoSimplexMed15k, href: 'https://simplexmed.com/' },
+      { type: 'logo', name: 'National Imaging Solutions', src: logoNIS15k, href: 'https://natimaging.com/' },
     ],
   },
   {
@@ -188,7 +188,7 @@ export default function PartnerWallSection() {
                         alt={entry.name}
                         sizes={tier === 'Visionary' ? '(min-width: 1440px) 330px, (min-width: 768px) 25vw, 100vw' : '(min-width: 1024px) 360px, 100vw'}
                         maxWidth={1920}
-                        className="max-w-full"
+                        className={`max-w-full ${entry.scale ? 'scale-[1.2] md:scale-[1.44]' : ''}`}
                         style={{
                           height: tier === 'Visionary' ? 'auto' : height,
                           maxHeight: tier === 'Visionary' ? height : undefined,
@@ -210,11 +210,18 @@ export default function PartnerWallSection() {
                       <div key={entry.name} className={entryClassName}>{logo}</div>
                     )
 
-                    return tier === 'Visionary' && entry.fullRow ? (
+                    const positionedLogo = tier === 'Visionary' && entry.fullRow ? (
                       <div key={entry.name} className={`${VISIONARY_GRID} col-span-full`}>
                         {sponsorLogo}
                       </div>
                     ) : sponsorLogo
+
+                    return entry.rowBreak ? (
+                      <div key={`${entry.name}-row`} className="contents">
+                        <span className="basis-full h-0" aria-hidden="true" />
+                        {positionedLogo}
+                      </div>
+                    ) : positionedLogo
                   }
 
                   return (
