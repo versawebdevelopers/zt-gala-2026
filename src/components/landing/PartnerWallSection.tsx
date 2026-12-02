@@ -38,7 +38,7 @@ import logoBMO50k from '@/imports/50k-BMO.png'
 import logoCityAmbulance50k from '@/imports/50k-cityAmbulance.png'
 import logoJKU50k from '@/imports/50k-Jku.png'
 import logoArrowhead25k from '@/imports/25k-arrowhead.png'
-import logoMedicalCareCenter25k from '@/imports/25k-medicalCareCenter.png'
+import logoMobiz25k from '@/imports/25k-mobiz.png'
 import logoQadeer25k from '@/imports/25k-Qadeer.png'
 import logoGiorgioArmani25k from '@/imports/25k-GiorgieArmani.png'
 import logoFarmerMerchant25k from '@/imports/25k-FarmerMerchant.png'
@@ -51,6 +51,8 @@ import logoTexasHeritage10k from '@/imports/10k-Texas Heritage National Bank.png
 import logoUrbanArc10k from '@/imports/10k-Urban Arc Properties.png'
 import logoUSBank10k from '@/imports/10k-US Bank.png'
 import logoZTPayments10k from '@/imports/10k-ZT Payments.png'
+import logoFTI10k from '@/imports/10k-FTI.png'
+import logoMoelis10k from '@/imports/10k-moelis.png'
 import logoHigginbotham15k from '@/imports/15k-Higginbotham.png'
 import logoNIS15k from '@/imports/15k-NIS.png'
 import logoOneStep15k from '@/imports/15k-One Step Dianostic.png'
@@ -99,7 +101,7 @@ const SPONSOR_TIERS: { tier: string; logoHeight: number; entries: SponsorEntry[]
     logoHeight: 150,
     entries: [
       { type: 'logo', name: 'Arrowhead', src: logoArrowhead25k, href: 'https://www.arrowheadgrp.com/' },
-      { type: 'logo', name: 'Medical Care Center', src: logoMedicalCareCenter25k, href: 'https://medicalcarecenter.com/' },
+      { type: 'logo', name: 'Mobiz', src: logoMobiz25k, href: 'https://www.mobizinc.com/' },
       { type: 'logo', name: 'Qadeer', src: logoQadeer25k, href: 'https://qadeerlaw.com/' },
       { type: 'logo', name: 'Giorgio Armani', src: logoGiorgioArmani25k, href: 'https://www.armani.com/en-us/giorgio-armani/experience/' },
       { type: 'logo', name: 'Farmer and Merchant', src: logoFarmerMerchant25k, href: 'https://www.fmb.com/' },
@@ -131,6 +133,8 @@ const SPONSOR_TIERS: { tier: string; logoHeight: number; entries: SponsorEntry[]
       { type: 'logo', name: 'Urban Arc Properties', src: logoUrbanArc10k, href: 'https://urbanarcproperties.com/' },
       { type: 'logo', name: 'US Bank', src: logoUSBank10k, href: 'https://www.usbank.com/index.html' },
       { type: 'logo', name: 'ZT Payments', src: logoZTPayments10k, href: 'https://ztpayments.com/' },
+      { type: 'logo', name: 'FTI Consulting', src: logoFTI10k, href: 'https://www.fticonsulting.com/' },
+      { type: 'logo', name: 'Moelis', src: logoMoelis10k, href: 'https://www.moelis.com/' },
     ],
   },
   {
@@ -139,6 +143,9 @@ const SPONSOR_TIERS: { tier: string; logoHeight: number; entries: SponsorEntry[]
     entries: [
       { type: 'text', name: 'Versa Creative' },
       { type: 'text', name: 'Stellar Bank' },
+      { type: 'text', name: 'X3 Connect' },
+      { type: 'text', name: 'Penney Design Group' },
+      { type: 'text', name: 'ID Automotive' },
     ],
   },
 ]
